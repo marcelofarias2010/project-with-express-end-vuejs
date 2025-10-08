@@ -8,14 +8,15 @@
       <i class="fas fa-angle-down"></i>
     </div>
     <div class="user-dropdown-content">
-      <router-link to="/admin">
+      <router-link to="/admin" v-if="user.admin">
         <i class="fas fa-cog"></i> Configurações
       </router-link>
-      <a href="#"><i class="fas fa-sign-out-alt"></i> Sair</a>
+      <a href @click.prevent="logout"><i class="fas fa-sign-out-alt"></i> Sair</a>
     </div>
   </div>
 </template>
 <script>
+import {userKey} from '@/global'
 import { mapState } from "vuex";
 import Gravatar from "vue-gravatar";
 export default {
@@ -25,6 +26,13 @@ export default {
   },
   computed: {
     ...mapState(["user"]),
+  },
+  methods: {
+    logout() {
+      localStorage.removeItem(userKey);
+      this.$store.commit("setUser", null);
+      this.$router.push({ name: "auth" });
+    },
   },
 };
 </script>

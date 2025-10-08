@@ -7,10 +7,7 @@
     />
     <ul>
       <li v-for="article in articles" :key="article.id">
-        <h3>{{ article.name }}</h3>
-        <p>{{ article.description }}</p>
-        <img :src="article.imageUrl" alt="Imagem do artigo" width="200" />
-        <hr />
+        <ArticleItem :article="article" />
       </li>
     </ul>
     <div class="load-more">
@@ -28,11 +25,13 @@
 import { baseApiUrl } from "@/global";
 import axios from "axios";
 import PageTitle from "../template/PageTitle.vue";
+import ArticleItem from "./ArticleItem.vue";
 
 export default {
   name: "ArticlesByCategory",
   components: {
     PageTitle,
+    ArticleItem,
   },
   data: function () {
     return {
@@ -59,6 +58,16 @@ export default {
           this.loadMore = false;
         }
       });
+    },
+  },
+  watch: {
+    $route(to) {
+      this.category.id = to.params.id;
+      this.articles = [];
+      this.page = 1;
+      this.loadMore = true;
+      this.getCategory();
+      this.getArticles();
     },
   },
   mounted() {
